@@ -1,0 +1,114 @@
+{
+"update_url": "https://clients2.google.com/service/update2/crx",
+
+    "name": "Solflare: Solana Crypto Wallet",
+    "description": "Solflare is a secure Solana wallet to buy, trade, stake and hold SOL tokens and NFTs. Trusted by 4M+ users managing $15B+ in assets.",
+    "version": "2.46.1",
+    "manifest_version": 3,
+    "icons": {
+        "16": "static/assets/logo-16.png",
+        "24": "static/assets/logo-24.png",
+        "32": "static/assets/logo-32.png",
+        "48": "static/assets/logo-48.png",
+        "128": "static/assets/logo-128.png"
+    },
+    "action": {
+        "default_icon": {
+            "16": "static/assets/logo-16.png",
+            "24": "static/assets/logo-24.png",
+            "32": "static/assets/logo-32.png",
+            "48": "static/assets/logo-48.png",
+            "128": "static/assets/logo-128.png"
+        },
+        "default_title": "Solflare",
+        "default_popup": "app_popup.html"
+    },
+    "side_panel": {
+        "default_path": "side_panel.html"
+    },
+    "commands": {
+        "_execute_action": {
+            "suggested_key": {
+                "chromeos": "Alt+Shift+S",
+                "linux": "Alt+Shift+S",
+                "mac": "Alt+Shift+S",
+                "windows": "Alt+Shift+S"
+            },
+            "description": "Open Solflare extension"
+        },
+        "toggle-side-panel": {
+            "suggested_key": {
+                "chromeos": "Alt+Shift+X",
+                "linux": "Alt+Shift+X",
+                "mac": "Alt+Shift+X",
+                "windows": "Alt+Shift+X"
+            },
+            "description": "Toggle Solflare side panel"
+        }
+    },
+    "content_scripts": [
+        {
+            "matches": ["<all_urls>"],
+            "js": ["content.js"],
+            "run_at": "document_start",
+            "all_frames": true
+        },
+        {
+            "matches": [
+                "https://coinmarketcap.com/*",
+                "https://www.coinmarketcap.com/*",
+                "https://x.com/*",
+                "https://www.x.com/*",
+                "https://www.google.com/search*",
+                "https://chatgpt.com/*",
+                "https://claude.ai/*",
+                "https://gemini.google.com/*"
+            ],
+            "js": ["widget.js"],
+            "run_at": "document_idle"
+        }
+    ],
+    "web_accessible_resources": [
+        {
+            "resources": ["inpage.js"],
+            "matches": ["<all_urls>"]
+        },
+        {
+            "resources": ["success_kyc.html"],
+            "matches": ["https://dflow.net/*"]
+        },
+        {
+            "resources": ["static/assets/FKGrotesk-Medium.otf", "static/assets/FKGrotesk-Bold.otf"],
+            "matches": [
+                "https://coinmarketcap.com/*",
+                "https://www.coinmarketcap.com/*",
+                "https://x.com/*",
+                "https://www.x.com/*",
+                "https://www.google.com/*",
+                "https://chatgpt.com/*",
+                "https://claude.ai/*",
+                "https://gemini.google.com/*"
+            ]
+        }
+    ],
+    "background": {
+        "service_worker": "background.js",
+        "type": "module"
+    },
+    "content_security_policy": {
+        "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';"
+    },
+    "permissions": [
+        "storage",
+        "activeTab",
+        "tabs",
+        "alarms",
+        "unlimitedStorage",
+        "offscreen",
+        "webRequest",
+        "sidePanel",
+        "webNavigation",
+        "identity"
+    ],
+    "host_permissions": ["http://*/*", "https://*/*"]
+}
